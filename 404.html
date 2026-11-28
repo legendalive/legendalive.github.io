@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Redirecting to Weaver Studio…</title>
+  <script>
+    (function () {
+      var p = window.location.pathname || '/';
+      var suffix = (window.location.search || '') + (window.location.hash || '');
+      var target;
+
+      if (/^\/weaver\/welcome(\/|$)/i.test(p)) {
+        var welcomeRest = p.replace(/^\/weaver\/welcome/i, '') || '/';
+        if (!welcomeRest.startsWith('/')) welcomeRest = '/' + welcomeRest;
+        target = 'https://weaver-studio.pages.dev' + welcomeRest + suffix;
+      } else if (/^\/weaver(\/|$)/i.test(p)) {
+        var appRest = p.replace(/^\/weaver/i, '') || '/';
+        if (!appRest.startsWith('/')) appRest = '/' + appRest;
+        target = 'https://weaver-studio-app.pages.dev' + appRest + suffix;
+      } else {
+        target = 'https://weaver-studio.pages.dev/' + suffix;
+      }
+
+      window.location.replace(target);
+    })();
+  </script>
+</head>
+<body>
+  <p>Weaver has moved. Open <a href="https://weaver-studio-app.pages.dev/">Weaver Studio App</a> or <a href="https://weaver-studio.pages.dev/">Weaver Homepage</a>.</p>
+</body>
+</html>
